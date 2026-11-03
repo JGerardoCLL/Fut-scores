@@ -110,7 +110,8 @@
 }
 
 .teams {
-  display: grid;
+  display: flex;
+  flex-direction: column-reverse;
   gap: 0.35rem;
   font: 600 0.95rem Arial, sans-serif;
 }
