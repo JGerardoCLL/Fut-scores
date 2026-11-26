@@ -2,7 +2,7 @@
 	<header class="schedule-header">
 		<a class="back-link" routerLink="/">Volver a equipos</a>
 		<div class="date-control">
-			<label for="schedule-date">Calendario del día</label>
+			<label for="schedule-date">Calendario de partidos</label>
 			<div class="date-input-row">
 				<input id="schedule-date" type="date" [value]="selectedDate()" (change)="onDateChange($event)">
 				<button type="button" (click)="loadSchedule()" [disabled]="isLoading()">
