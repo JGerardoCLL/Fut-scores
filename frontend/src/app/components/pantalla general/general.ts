@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { FutbolService } from '../../services/futbol.service';
-import { LeagueSchedule } from '../../models/futbol.model';
+import { LeagueSchedule, Participant, ScheduleMatch } from '../../models/futbol.model';
 
 @Component({
   selector: 'app-general',
@@ -43,5 +43,27 @@ export class GeneralComponent implements OnInit {
   onDateChange(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.selectedDate.set(input.value);
+  }
+
+  getOrderedParticipants(match: ScheduleMatch): Participant[] {
+    return (match.participants ?? []).slice().sort((first, second) => {
+      if (first.meta.location === second.meta.location) {
+        return 0;
+      }
+
+      return first.meta.location === 'home' ? -1 : 1;
+    });
+  }
+
+  getCurrentResult(match: ScheduleMatch): { home: number; away: number } | null {
+    const currentScores = match.scores?.filter((score) => score.description === 'CURRENT') ?? [];
+    const homeGoals = currentScores.find((score) => score.score?.participant === 'home')?.score?.goals;
+    const awayGoals = currentScores.find((score) => score.score?.participant === 'away')?.score?.goals;
+
+    if (homeGoals === null || homeGoals === undefined || awayGoals === null || awayGoals === undefined) {
+      return null;
+    }
+
+    return { home: homeGoals, away: awayGoals };
   }
 }
