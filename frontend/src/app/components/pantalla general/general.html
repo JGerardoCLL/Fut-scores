@@ -54,12 +54,10 @@
 								}
 							</div>
 							<strong class="score">
-								@if (match.scores?.length) {
-									@for (score of match.scores; track $index) {
-										@if (score.score?.goals !== null && score.score?.goals !== undefined) {
-											<span>{{ score.score.goals }}</span>
-										}
-									}
+								@let result = getCurrentResult(match);
+								@if (result) {
+									<span>{{ result.home }}</span>
+									<span>{{ result.away }}</span>
 								} @else {
 									<span>vs</span>
 								}
