@@ -15,10 +15,20 @@ import { LeagueSchedule, Participant, ScheduleMatch } from '../../models/futbol.
 export class GeneralComponent implements OnInit {
   private readonly futbolService = inject(FutbolService);
 
-  readonly selectedDate = signal('2026-10-18');
+  readonly selectedDate = signal(this.getToday());
   readonly leagues = signal<LeagueSchedule[]>([]);
   readonly isLoading = signal(false);
   readonly errorMessage = signal<string | null>(null);
+
+  //Metodo para obtener fecha actual en formato Y-M-D
+  private getToday(): string {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  }
 
   ngOnInit(): void {
     this.loadSchedule();
