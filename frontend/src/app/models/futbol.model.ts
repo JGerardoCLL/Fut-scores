@@ -84,6 +84,8 @@ export interface ScheduleMatch {
 
 export interface ScheduleScore {
   description?: string;
-  participant?: 'home' | 'away' | string;
-  score?: { goals: number | null };
+  score?: {
+    goals: number | null;
+    participant?: 'home' | 'away';
+  };
 }
